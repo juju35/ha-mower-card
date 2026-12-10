@@ -208,11 +208,19 @@ export const DIALOG_STYLE = `
 export const DIALOG_TAGS = new Set(["HA-MORE-INFO-DIALOG", "HA-DIALOG", "DIALOG"]);
 
 // True for a click outside `card` that is not in a dialog opened from it (more-info, say).
-// The whole width of an element's text, in fractional pixels, even when it is cut with an ellipsis.
+// The whole width of an element's text, in fractional pixels, even when it is cut with an ellipsis: its text measured
+// by a range, which neither the ellipsis nor the box clips — scrollWidth and clientWidth are whole pixels, so they
+// count only when the text overflows its box (and the box's own fractional width otherwise).
 export const textWidth = (el) => {
-  const range = document.createRange();
-  range.selectNodeContents(el);
-  return Math.max(el.scrollWidth, range.getBoundingClientRect().width);
+  let w = 0;
+  try {
+    const range = el.ownerDocument.createRange();
+    range.selectNodeContents(el);
+    w = range.getBoundingClientRect().width;
+  } catch {
+    // No range (an old engine): the box's measures below.
+  }
+  return Math.max(w, el.scrollWidth > el.clientWidth ? el.scrollWidth : el.getBoundingClientRect().width);
 };
 
 export const isOutside = (card, ev) => {
@@ -380,7 +388,8 @@ export class MowerBase extends HTMLElement {
     // A new width (or the web font loaded): the status pill is fitted again, in the next frame.
     if (typeof ResizeObserver === "function") {
       this._resize ??= new ResizeObserver((entries) => {
-        const w = Math.round(entries.at(-1).contentRect.width);
+        // The exact width: a CSS breakpoint crossed by a fraction of a pixel changes the header too.
+        const w = entries.at(-1).contentRect.width;
         if (w === this._fitWidth) return;
         this._fitWidth = w;
         cancelAnimationFrame(this._fitFrame);
@@ -426,7 +435,7 @@ export class MowerBase extends HTMLElement {
       const fits = () => {
         const shown = name && getComputedStyle(name).display !== "none";
         const title = shown ? textWidth(name) + (parseFloat(getComputedStyle(row).columnGap) || 0) : 0;
-        return title + chip.getBoundingClientRect().width <= row.getBoundingClientRect().width + 0.5;
+        return title + chip.getBoundingClientRect().width <= row.getBoundingClientRect().width + 0.05;
       };
       if (fits()) continue;
       t.classList.add("below");
@@ -437,7 +446,7 @@ export class MowerBase extends HTMLElement {
       const bb = banner?.getBoundingClientRect();
       const ground = banner ? parseFloat(getComputedStyle(banner).getPropertyValue("--g")) || 0 : 0;
       const tall = !!bb && (tb.top < bb.top - 0.5 || tb.bottom > bb.bottom - ground + 0.5);
-      if (!tall && !(text && text.scrollWidth > text.clientWidth + 0.5)) continue;
+      if (!tall && !(text && textWidth(text) > text.getBoundingClientRect().width + 0.05)) continue;
       t.classList.add("dot-only");
       t.classList.remove("below");
       if (!fits()) t.classList.add("below");
