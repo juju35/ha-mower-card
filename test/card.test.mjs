@@ -474,3 +474,26 @@ test("night follows illustration_theme, else the dark theme alone; each card has
   const b = newCard(makeHass()).shadowRoot.innerHTML.match(/id="mc-mask-(\d+)"/)[1];
   assert.notEqual(a, b);
 });
+
+test("the editor sets its schema and labels again once the language's translations are in", () => {
+  // Until its file has loaded, a language reads the English texts (scripts/i18n-split.mjs).
+  const fr = { ...mc.STRINGS.fr };
+  for (const k of Object.keys(fr)) mc.STRINGS.fr[k] = mc.STRINGS.en[k];
+  try {
+    const editor = new mc.MowerCardEditor();
+    const config = { device: "automower", language: "fr" };
+    editor.setConfig(config);
+    editor.hass = makeHass();
+    const form = editor._form;
+    const [schema, label] = [form.schema, form.computeLabel];
+    assert.equal(label({ name: "title" }), mc.STRINGS.en.title);
+    Object.assign(mc.STRINGS.fr, fr);
+    // The redraw the translations loader asks for once the file is in.
+    editor.setConfig(config);
+    assert.notEqual(form.schema, schema);
+    assert.notEqual(form.computeLabel, label);
+    assert.equal(form.computeLabel({ name: "title" }), fr.title);
+  } finally {
+    Object.assign(mc.STRINGS.fr, fr);
+  }
+});
