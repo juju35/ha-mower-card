@@ -62,15 +62,17 @@ export const BASE_STYLE = `
   .line span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .alert-line { display: flex; align-items: center; gap: 6px; font-size: 13px; color: color-mix(in srgb, var(--c, var(--mc-crit)) 50%, var(--primary-text-color)); }
   .alert-line .icon { width: 16px; height: 16px; color: var(--c, var(--mc-crit)); }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: none; cursor: pointer; font: inherit; font-size: 13px;
-         font-weight: 500; padding: 6px 12px; border-radius: 18px; background: var(--secondary-background-color, rgba(127,127,127,.12));
+  /* No filled button (ha-* charter): an outline on a see-through face; the main action and an active one get an accent
+     outline, their icon in the accent color. */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; font: inherit; font-size: 13px;
+         font-weight: 500; padding: 5px 11px; border-radius: 18px; background: transparent;
+         border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent);
          color: var(--primary-text-color); min-width: 0; }
   .btn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .btn:not(.disabled):hover { background: color-mix(in srgb, var(--mc-accent) 12%, var(--secondary-background-color, rgba(127,127,127,.12))); }
-  .btn.primary { background: color-mix(in srgb, var(--mc-accent) 16%, transparent); color: var(--mc-accent-text); }
-  .btn.primary .icon { color: var(--mc-accent); }
-  .btn.primary:not(.disabled):hover { background: color-mix(in srgb, var(--mc-accent) 24%, transparent); }
+  .btn:not(.disabled):hover { background: color-mix(in srgb, var(--mc-accent) 8%, transparent); border-color: color-mix(in srgb, var(--mc-accent) 40%, transparent); }
   .btn .icon { width: 18px; height: 18px; }
+  .btn.primary, .btn.on { border-color: color-mix(in srgb, var(--mc-accent) 60%, transparent); color: color-mix(in srgb, var(--mc-accent) 40%, var(--primary-text-color, #212121)); }
+  .btn.primary .icon, .btn.on .icon { color: var(--mc-accent); }
   .btn.round { width: 36px; height: 36px; padding: 0; border-radius: 50%; }
   .btn.disabled { opacity: .45; cursor: default; }
   .zoom { all: unset; flex: none; cursor: pointer; width: 24px; height: 24px; margin: -4px -4px -4px 0; border-radius: 50%;
@@ -1057,7 +1059,7 @@ export const FULL_STYLE = `
   .rows.with-reset { grid-template-columns: 18px minmax(0, 1fr) 90px 56px 28px; }
   .reset { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: none; border-radius: 50%;
            background: transparent; color: var(--secondary-text-color); cursor: pointer; padding: 0; }
-  .reset:hover { background: var(--secondary-background-color, rgba(127,127,127,.12)); color: var(--mc-accent-text); }
+  .reset:hover { background: color-mix(in srgb, var(--mc-accent) 8%, transparent); color: var(--mc-accent-text); }
   .reset .icon { width: 18px; height: 18px; }
   .options { display: flex; flex-direction: column; gap: 4px; }
   .option { display: flex; align-items: center; gap: 8px; font-size: 13px; min-width: 0; }
@@ -1074,7 +1076,7 @@ export const FULL_STYLE = `
   .map img { width: 100%; border-radius: 10px; display: block; background: var(--secondary-background-color, rgba(127,127,127,.08)); }
   .cam-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
   .cam-tabs .btn { font-weight: 400; }
-  .cam-tabs .btn.on { background: color-mix(in srgb, var(--mc-accent) 16%, transparent); color: var(--mc-accent-text); font-weight: 500; }
+  .cam-tabs .btn.on { font-weight: 500; }
   .cam-view { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center;
               background: color-mix(in srgb, var(--primary-text-color) 8%, var(--secondary-background-color, rgba(127,127,127,.08))); }
   .cam-view ha-camera-stream { position: absolute; inset: 0; width: 100%; height: 100%; }
