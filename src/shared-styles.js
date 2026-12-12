@@ -1039,7 +1039,7 @@ export const FULL_STYLE = `
   .section-title .chevron { margin-left: auto; width: 16px; height: 16px; transition: transform .2s ease; }
   .section-title.toggle[aria-expanded="false"] .chevron { transform: rotate(-90deg); }
   .actions { display: flex; flex-wrap: wrap; gap: 6px; }
-  .actions .btn { font-weight: 400; padding: 6px 12px 6px 8px; }
+  .actions .btn { font-weight: 400; padding: 5px 11px 5px 7px; }
   .actions .btn .icon { color: var(--mc-accent); }
   .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 6px; }
   .tiles.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
