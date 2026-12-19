@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.11 - 2026-12-19
+
+### Fixes
+- Error line: an error sensor that reports "No Error" (Mammotion), in any case or with spaces or dashes, no longer shows a red warning.
+
 ## 1.5.10 - 2026-12-12
 
 ### Fixes
