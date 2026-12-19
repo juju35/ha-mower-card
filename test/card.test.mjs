@@ -193,6 +193,11 @@ test("the error of the mower is shown from its error sensor, and the rain delay 
   // No error line while the error sensor says "no_error" / "0".
   assert.doesNotMatch(newCard(makeHass()).shadowRoot.innerHTML, /class="alert-line/);
   assert.doesNotMatch(newCard(makeHass(), { device: "GOAT G1" }).shadowRoot.innerHTML, /class="alert-line/);
+  // Nor while it says "No Error" (Mammotion), whatever the case, spaces or dashes.
+  for (const state of ["No Error", "no-error", " NO ERRORS "]) {
+    const card = newCard(makeHass(withOverrides({ "sensor.tondeuse_erreur": { state } })));
+    assert.doesNotMatch(card.shadowRoot.innerHTML, /class="alert-line/, state);
+  }
 });
 
 test("the picture follows the activity", () => {

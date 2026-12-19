@@ -251,8 +251,16 @@ export const imgTag = (src, attrs) => {
 
 // Clicks that send a command to the mower.
 export const MOWER_ACTIONS = new Set(["start_mowing", "pause", "stop", "dock"]);
-// Error sensor values that mean "no error".
-export const NO_ERROR = new Set(["none", "no_error", "ok", "0", "unknown", "", "no_message", "-1"]);
+// Error sensor values that mean "no error", compared once lower-cased, with spaces and dashes turned into "_"
+// (Mammotion reports "No Error").
+export const NO_ERROR = new Set(["none", "no_error", "no_errors", "ok", "0", "unknown", "", "no_message", "-1"]);
+export const isNoError = (state) =>
+  NO_ERROR.has(
+    String(state ?? "")
+      .trim()
+      .toLowerCase()
+      .replace(/[\s-]+/g, "_"),
+  );
 // Reset buttons (maintenance counters), shown next to their counter instead of among the actions.
 export const RESET_KEYS = { reset_blade: "blade", reset_cycles: "charging_cycles" };
 
@@ -804,7 +812,7 @@ export class MowerBase extends HTMLElement {
   _error(dev) {
     const e = dev.entities;
     const err = this._s(e.error);
-    if (valid(err) && err.entity_id.startsWith("sensor.") && !NO_ERROR.has(String(err.state).toLowerCase()))
+    if (valid(err) && err.entity_id.startsWith("sensor.") && !isNoError(err.state))
       return { entity: err.entity_id, text: err.attributes?.description || this._fmt(err, "e_") };
     if (err?.state === "on") return { entity: err.entity_id, text: this._t("s_error") };
     for (const [k, label] of [
