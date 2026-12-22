@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.0 - 2026-12-22
+
+### Features
+- The garden of the illustrated header is redrawn, day and night: a parasol and a deckchair in front of a hedge, on striped grass.
+- While mowing, cut grass flies behind the mower; when it waits for the rain to stop, dark clouds come over and drops fall.
+- The picture fades in right of the text, whatever the length of the title and the width of the card.
+
 ## 1.5.11 - 2026-12-19
 
 ### Fixes

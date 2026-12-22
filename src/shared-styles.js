@@ -2,7 +2,7 @@
 // Shared styles
 // ---------------------------------------------------------------------------
 import { bannerCrop, bannerMowerSvg, mowerSvg, svgUri } from "./drawn-pictures.js";
-import { activityOf, gardenSvg, isNight } from "./illustrated-header.js";
+import { activityOf, fitScene, gardenSvg, isNight } from "./illustrated-header.js";
 import { DEFAULT_COLLAPSED, FEATURE, ICONS, PENDING_MS, accentStyle, brandFor, brandOf } from "./brands-integrations.js";
 import { ago, esc, fmtDistance, fmtHours, fmtNum, hours, intlLocale, lang, num, pretty, statusClass, svgIcon, t, unitOf, valid } from "./helpers.js";
 import { cameraIds, findDevice, loadStream, mapIds, resolve, sameDeps } from "./registry-based-resolution.js";
@@ -111,25 +111,22 @@ export const BASE_STYLE = `
 // at 0.74 px per unit on the lawn and 0.83 at the station, so that the mower has the same size in both.
 export const BANNER_STYLE = `
   .banner { position: relative; overflow: hidden; height: 90px; --g: 10px; --scene-w: min(200px, 62%);
-            color: #0d2a45; background: linear-gradient(90deg, #f1f8ff 0%, #e2f1fd 34%, #b9def8 70%, #9fd0f3 100%); }
-  .banner.night { color: #fff; background: linear-gradient(90deg, #1b2f52 0%, #15284a 36%, #0f1f3d 72%, #0a1830 100%); }
-  .mc-scene { position: absolute; right: 0; bottom: var(--g); height: calc(100% - var(--g)); width: var(--scene-w); }
+            color: #0d2a45; background: linear-gradient(180deg, #e3f2fd 0%, #9fd0f5 100%); }
+  .banner.night { color: #fff; background: linear-gradient(180deg, #14233f 0%, #294468 100%); }
+  /* --scene-w is the width the text leaves the garden, which fades in after it; --k its scale. */
+  .mc-scene { position: absolute; right: 0; bottom: var(--g); width: calc(var(--vw, 230px) * var(--k, 1)); height: calc(80px * var(--k, 1)); overflow: hidden;
+              -webkit-mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px)); mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px)); }
+  .zoomable .mc-scene { --vw: 256px; }
   .mc-ground { position: absolute; left: 0; right: 0; bottom: 0; height: var(--g);
                background: repeating-linear-gradient(90deg, #5aa83d 0 22px, #6cbb4c 22px 44px); }
   .night .mc-ground { background: repeating-linear-gradient(90deg, #1f4a2a 0 22px, #245433 22px 44px); }
-  .mc-night, .night .mc-day { display: none; }
-  .night .mc-night { display: inline; }
-  .mc-sun { fill: #ffd65a; } .mc-sun.halo { opacity: .28; }
-  .mc-moon { fill: #f3eed2; }
   .mc-star { fill: #fff; opacity: .8; }
   .mc-star.tw { animation: mc-twinkle 3.2s ease-in-out infinite alternate; }
-  .mc-cloud { fill: #fff; opacity: .92; animation: mc-drift 4s ease-in-out infinite alternate; }
-  .night .mc-cloud { opacity: .1; }
-  .mc-hill.far { fill: #a7d39f; } .mc-hill { fill: #86c27f; }
-  .night .mc-hill.far { fill: #1d3a4a; } .night .mc-hill { fill: #17303d; }
-  .mc-wall { fill: #f3e6d3; } .mc-roof { fill: #c0603a; } .mc-win { fill: #86b9de; } .mc-door { fill: #8a5a3a; }
-  .night .mc-wall { fill: #2a3646; } .night .mc-roof { fill: #3a2a2a; } .night .mc-win { fill: #ffcf6e; } .night .mc-door { fill: #1c2530; }
-  .mc-trunk { fill: #6b4a2a; } .mc-tree { fill: #5aa83d; } .night .mc-tree { fill: #1a3a2a; }
+  .mc-cloud { animation: mc-drift 4s ease-in-out infinite alternate; }
+  .mc-drop { animation: mc-fall 1s linear infinite; }
+  .mc-clip { animation: mc-fly .5s linear infinite; }
+  @keyframes mc-fall { from { transform: translate(3px, -9px); opacity: 0; } 40% { opacity: 1; } to { transform: translate(-3px, 9px); opacity: 0; } }
+  @keyframes mc-fly { from { transform: translate(5px, 4px); opacity: .9; } to { transform: translate(-5px, -4px); opacity: .1; } }
   @keyframes mc-drift { to { transform: translateX(4px); } }
   @keyframes mc-twinkle { from { opacity: .3; } to { opacity: .9; } }
   /* The mower (its own animations run in its picture), standing on the strip: right-aligned, its lawn tuft over the
@@ -175,6 +172,7 @@ export const BANNER_STYLE = `
   .banner.zoomable .picture { right: 28px; max-width: calc(var(--scene-w) - 28px); }
   /* Narrow card: the garden narrows, the mower shrinks to the room left beside the text; on the narrowest (a mini
      card at 6 columns on a phone) only the sky and the lawn strip stay, the text takes the width. */
+  @container (max-width: 340px) { .banner { --k: .75; } }
   @container (max-width: 300px) {
     .banner { --scene-w: 46%; }
     .banner .htext { left: 10px; gap: 8px; }
@@ -191,7 +189,7 @@ export const BANNER_STYLE = `
     .banner .htext { right: 8px; }
     .banner.zoomable .htext { right: 34px; }
   }
-  @media (prefers-reduced-motion: reduce) { .mc-cloud, .mc-star.tw { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .mc-cloud, .mc-star.tw, .mc-drop, .mc-clip { animation: none !important; } }
 `;
 
 // In-card confirmation popup, as in the other ha-* cards: a backdrop over the card with a small dialog at the top of
@@ -307,13 +305,11 @@ export const watchOutside = (card, handler) => {
   };
 };
 
-export let _mcUid = 0;
 
 export class MowerBase extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
-    this._uid = ++_mcUid;
     this._html = "";
     this.shadowRoot.addEventListener("click", (ev) => this._onClick(ev));
     // Enter / Space on an element with the button role (tile, section title, chip…) acts as a click, as on a <button>
@@ -461,6 +457,7 @@ export class MowerBase extends HTMLElement {
       t.classList.remove("below");
       if (!fits()) t.classList.add("below");
     }
+    fitScene(this.shadowRoot, ".htext :is(.name, .chip, .state, .sub)", 0.45);
   }
 
   disconnectedCallback() {
@@ -917,11 +914,12 @@ export class MowerBase extends HTMLElement {
   _banner(dev, status, sub) {
     const c = this._config;
     const { v } = this._batteryLevel(this._battery(dev));
+    const night = isNight(this._hass, c);
     // The battery level under the name, unless the body shows it big (full card, expanded mini card).
     const pct = v === null || v === undefined || this._heroInBody() ? "" : `<span class="batt-pct">${Math.round(v)} %</span>`;
     return `
-      <div class="banner${isNight(this._hass, c) ? " night" : ""}${this._zoomButton() ? " zoomable" : ""}">
-        ${gardenSvg(this._uid)}<div class="mc-ground" aria-hidden="true"></div>
+      <div class="banner${night ? " night" : ""}${this._zoomButton() ? " zoomable" : ""}">
+        ${gardenSvg({ night, activity: this._activity(dev, status), wide: Boolean(this._zoomButton()) })}<div class="mc-ground" aria-hidden="true"></div>
         ${this._bannerPicture(dev, status)}
         <div class="htext">
           ${this._logo(dev, status)}
