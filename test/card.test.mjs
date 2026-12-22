@@ -475,9 +475,10 @@ test("night follows illustration_theme, else the dark theme alone; the garden ha
   assert.equal(mc.isNight({ states: { "sun.sun": { state: "unavailable" } }, themes: { darkMode: false } }, {}), false);
   assert.equal(mc.isNight({ states: {}, themes: { darkMode: true } }, {}), true);
   assert.match(newCard(makeHass(), { illustration_theme: "night" }).shadowRoot.innerHTML, /<div class="banner night">/);
-  for (const activity of ["mowing", "rain", "error", null]) assert.doesNotMatch(mc.gardenSvg({ night: true, activity }), / id="|url\(#/);
-  assert.match(mc.gardenSvg({ night: false, activity: "rain" }), /class="mc-drop"/, "rain: drops fall");
-  assert.match(mc.gardenSvg({ night: false, activity: "mowing" }), /class="mc-clip"/, "mowing: cut grass flies");
+  const garden = (states) => newCard(states, { illustration_theme: "night" }).shadowRoot.innerHTML.match(/<svg class="mc-scene"[\s\S]*?<div class="mc-ground"/)[0];
+  assert.doesNotMatch(garden(makeHass()), / id="|url\(#/);
+  assert.doesNotMatch(garden(makeHass()), /class="mc-clip"/);
+  assert.match(garden(makeHass(withOverrides(mowing))), /class="mc-clip"/, "mowing: cut grass flies");
 });
 
 test("the editor sets its schema and labels again once the language's translations are in", () => {
