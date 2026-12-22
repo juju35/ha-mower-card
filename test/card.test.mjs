@@ -463,7 +463,7 @@ test("the header icon's colour follows the status", () => {
   assert.match(newCard(makeHass(), { illustration: false }).shadowRoot.innerHTML, /type-icon ok"/, "classic header too");
 });
 
-test("night follows illustration_theme, else the dark theme alone; each card has its own ids", () => {
+test("night follows illustration_theme, else the dark theme alone; the garden has no ids two cards could share", () => {
   assert.equal(mc.isNight({}, { illustration_theme: "night" }), true);
   assert.equal(mc.isNight({ states: { "sun.sun": { state: "below_horizon" } } }, { illustration_theme: "day" }), false);
   assert.equal(mc.isNight({ states: { "sun.sun": { state: "below_horizon" } } }, {}), false, "light theme after sunset: day");
@@ -475,9 +475,9 @@ test("night follows illustration_theme, else the dark theme alone; each card has
   assert.equal(mc.isNight({ states: { "sun.sun": { state: "unavailable" } }, themes: { darkMode: false } }, {}), false);
   assert.equal(mc.isNight({ states: {}, themes: { darkMode: true } }, {}), true);
   assert.match(newCard(makeHass(), { illustration_theme: "night" }).shadowRoot.innerHTML, /<div class="banner night">/);
-  const a = newCard(makeHass()).shadowRoot.innerHTML.match(/id="mc-mask-(\d+)"/)[1];
-  const b = newCard(makeHass()).shadowRoot.innerHTML.match(/id="mc-mask-(\d+)"/)[1];
-  assert.notEqual(a, b);
+  for (const activity of ["mowing", "rain", "error", null]) assert.doesNotMatch(mc.gardenSvg({ night: true, activity }), / id="|url\(#/);
+  assert.match(mc.gardenSvg({ night: false, activity: "rain" }), /class="mc-drop"/, "rain: drops fall");
+  assert.match(mc.gardenSvg({ night: false, activity: "mowing" }), /class="mc-clip"/, "mowing: cut grass flies");
 });
 
 test("the editor sets its schema and labels again once the language's translations are in", () => {
