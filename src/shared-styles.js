@@ -426,12 +426,23 @@ export class MowerBase extends HTMLElement {
     }, 60000);
   }
 
+  // A pill on a line of its own leaves it for a moment to be measured: the card keeps the height it had before the
+  // drawing meanwhile, or a page scrolled to its end would move up.
+  _fitPill() {
+    const { style } = this;
+    if (style) style.minHeight = `${this._fitHeight || 0}px`;
+    this._measurePill();
+    if (!style) return;
+    style.minHeight = "";
+    this._fitHeight = this.offsetHeight;
+  }
+
   // The status pill goes right after the title only when the whole title and the whole label fit there; otherwise it
   // takes a line of its own under the subtitle (.titles.below, the subtitle kept to one line). In the banner, when the
   // title, the subtitle and the pill do not fit above the lawn strip, or when the label is wider than the line, the
   // pill keeps its dot only (.titles.dot-only, back beside the title when the dot fits there). Measured after render
   // (fractional pixels), so that it holds in every language.
-  _fitPill() {
+  _measurePill() {
     for (const t of this.shadowRoot?.querySelectorAll?.(".titles") || []) {
       const chip = t.querySelector(".trow > .chip");
       if (!chip?.getBoundingClientRect) continue;
