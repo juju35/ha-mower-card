@@ -50,6 +50,7 @@ export default {
   image: "Слика уређаја",
   image_auto: "Аутоматски (цртеж у бојама бренда)",
   image_none: "Нема",
+  animations: "Анимације",
   illustration: "Анимирана илустрација",
   illustration_theme: "Тема илустрације",
   theme_auto: "Аутоматски (прати тему)",

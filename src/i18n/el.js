@@ -50,6 +50,7 @@ export default {
   image: "Εικόνα συσκευής",
   image_auto: "Αυτόματη (σχέδιο στα χρώματα της μάρκας)",
   image_none: "Καμία",
+  animations: "Κινούμενα σχέδια",
   illustration: "Κινούμενη εικονογράφηση",
   illustration_theme: "Θέμα εικονογράφησης",
   theme_auto: "Αυτόματα (ακολουθεί το θέμα)",

@@ -50,6 +50,7 @@ export default {
   image: "Imaginea dispozitivului",
   image_auto: "Automată (desen în culorile mărcii)",
   image_none: "Niciuna",
+  animations: "Animații",
   illustration: "Ilustrație animată",
   illustration_theme: "Tema ilustrației",
   theme_auto: "Automat (urmează tema)",

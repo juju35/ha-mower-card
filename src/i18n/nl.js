@@ -50,6 +50,7 @@ export default {
   image: "Afbeelding van het apparaat",
   image_auto: "Automatisch (tekening in merkkleuren)",
   image_none: "Geen",
+  animations: "Animaties",
   illustration: "Geanimeerde illustratie",
   illustration_theme: "Thema van de illustratie",
   theme_auto: "Automatisch (volgt het thema)",

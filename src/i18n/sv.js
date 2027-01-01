@@ -50,6 +50,7 @@ export default {
   image: "Enhetsbild",
   image_auto: "Automatisk (ritning i märkets färger)",
   image_none: "Ingen",
+  animations: "Animationer",
   illustration: "Animerad illustration",
   illustration_theme: "Illustrationens tema",
   theme_auto: "Automatiskt (följer temat)",

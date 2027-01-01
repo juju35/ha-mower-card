@@ -869,7 +869,7 @@ export class MowerBase extends HTMLElement {
     const img = this._config.image;
     if (img === "none") return null;
     if (img && img !== "auto") return img;
-    return svgUri(mowerSvg(brandOf(dev), this._activity(dev, status)));
+    return svgUri(mowerSvg(brandOf(dev), this._activity(dev, status)), this._config.animations === false);
   }
 
   _activity(dev, status) {
@@ -889,7 +889,7 @@ export class MowerBase extends HTMLElement {
     const custom = img && img !== "auto";
     const brand = brandOf(dev);
     const activity = this._activity(dev, status);
-    const src = custom ? img : svgUri(bannerMowerSvg(brand, activity));
+    const src = custom ? img : svgUri(bannerMowerSvg(brand, activity), this._config.animations === false);
     const kind = custom ? "custom" : bannerCrop(brand, activity);
     return `<div class="picture clickable ${kind}" role="button" tabindex="0" aria-label="${esc(this._config.title || dev.name || "")}" data-entity="${esc(dev.mower)}">${imgTag(src, 'alt=""')}</div>`;
   }

@@ -50,6 +50,7 @@ export default {
   image: "Ierīces attēls",
   image_auto: "Automātiski (zīmējums zīmola krāsās)",
   image_none: "Nav",
+  animations: "Animācijas",
   illustration: "Animēta ilustrācija",
   illustration_theme: "Ilustrācijas motīvs",
   theme_auto: "Automātiski (pēc tēmas)",

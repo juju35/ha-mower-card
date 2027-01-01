@@ -50,6 +50,7 @@ export default {
   image: "Obrázek zařízení",
   image_auto: "Automaticky (kresba v barvách značky)",
   image_none: "Žádný",
+  animations: "Animace",
   illustration: "Animovaná ilustrace",
   illustration_theme: "Motiv ilustrace",
   theme_auto: "Automaticky (podle motivu)",

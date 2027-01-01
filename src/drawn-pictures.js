@@ -123,7 +123,8 @@ export const mowerSvg = (brand, activity = null) => {
   const col = MOWER_COLORS[brand] || MOWER_COLORS.generic;
   return ["docked", "charging", "returning"].includes(activity) ? onStation(col, activity === "docked" ? null : activity) : onLawn(col, activity);
 };
-export const svgUri = (svg) => svg && `data:image/svg+xml,${encodeURIComponent(svg)}`;
+// `still`: without the animations (`animations: false`), which a card's styles cannot stop inside an image.
+export const svgUri = (svg, still) => svg && `data:image/svg+xml,${encodeURIComponent(still ? svg.replace(/<\/svg>\s*$/, "<style>* { animation: none !important; }</style></svg>") : svg)}`;
 
 // The same picture cropped to the mower (and its station), for the illustrated header: the frame starts just above
 // the red stop button (the LiDAR turret of a Dreame, the station's post) and ends just under the lawn tuft. The

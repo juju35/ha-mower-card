@@ -50,6 +50,7 @@ export default {
   image: "Gerätebild",
   image_auto: "Automatisch (Zeichnung in Markenfarben)",
   image_none: "Keins",
+  animations: "Animationen",
   illustration: "Animierte Illustration",
   illustration_theme: "Thema der Illustration",
   theme_auto: "Automatisch (folgt dem Design)",
