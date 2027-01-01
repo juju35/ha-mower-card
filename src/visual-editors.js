@@ -139,6 +139,7 @@ export class MowerCardEditor extends MowerEditorBase {
   static get toggles() {
     return [
       ["illustration", true],
+      ["animations", true],
       ["show_title", true],
       ["show_subtitle", true],
       ["show_controls", true],

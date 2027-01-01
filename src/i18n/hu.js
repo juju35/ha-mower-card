@@ -50,6 +50,7 @@ export default {
   image: "Eszköz képe",
   image_auto: "Automatikus (rajz a márka színeiben)",
   image_none: "Nincs",
+  animations: "Animációk",
   illustration: "Animált illusztráció",
   illustration_theme: "Az illusztráció témája",
   theme_auto: "Automatikus (a témát követi)",

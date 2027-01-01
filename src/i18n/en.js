@@ -51,6 +51,7 @@ export default {
   image: "Device picture",
   image_auto: "Automatic (drawn, brand colors)",
   image_none: "None",
+  animations: "Animations",
   illustration: "Animated illustration",
   illustration_theme: "Illustration theme",
   theme_auto: "Automatic (follows the theme)",

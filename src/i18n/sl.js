@@ -50,6 +50,7 @@ export default {
   image: "Slika naprave",
   image_auto: "Samodejno (risba v barvah znamke)",
   image_none: "Brez",
+  animations: "Animacije",
   illustration: "Animirana ilustracija",
   illustration_theme: "Tema ilustracije",
   theme_auto: "Samodejno (sledi temi)",
