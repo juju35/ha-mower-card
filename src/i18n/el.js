@@ -11,6 +11,8 @@ export default {
   next_start: "Επόμενη εκκίνηση {when}",
   last_completed: "Ολοκληρώθηκε {when}",
   actions: "Ενέργειες",
+  winter: "Χειμερινή φύλαξη",
+  winter_pause: "Οντότητα χειμερινής φύλαξης (ενεργή: χωρίς εκκίνηση από την κάρτα)",
   run_action: "Εκτέλεση {name};",
   options: "Επιλογές",
   on: "Ενεργό",

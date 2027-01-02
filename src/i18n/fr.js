@@ -11,6 +11,8 @@ export default {
   next_start: "Prochain départ {when}",
   last_completed: "Terminé {when}",
   actions: "Actions",
+  winter: "Hivernage",
+  winter_pause: "Entité d'hivernage (active : aucun départ depuis la carte)",
   run_action: "Lancer {name} ?",
   options: "Options",
   on: "Activé",

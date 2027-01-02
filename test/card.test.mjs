@@ -127,6 +127,27 @@ test("the commands go to the lawn_mower services, none while the mower is unavai
   assert.equal(off.calls.length, 0);
 });
 
+test("winter_pause: nothing on the card starts the mower, the rest stays (#58)", () => {
+  const winter = (state, over = {}) => makeHass(withOverrides({ "input_boolean.winter": { entity_id: "input_boolean.winter", state, attributes: {} }, ...over }));
+  const config = { winter_pause: "input_boolean.winter" };
+  const hass = winter("on");
+  const card = newCard(hass, config);
+  const html = card.shadowRoot.innerHTML;
+  assert.match(html, /class="chip-text">Winter storage</);
+  assert.match(html, /data-action="start_mowing"[^>]* disabled/);
+  assert.match(html, /data-action="button"[^>]* disabled/);
+  assert.doesNotMatch(html, /data-action="dock"[^>]* disabled|Next start/);
+  assert.match(html, />78<small>%<\/small>/, "the battery stays");
+  click(card, { action: "start_mowing", entity: "lawn_mower.tondeuse" });
+  click(card, { action: "button", entity: "button.x", label: "Edge cut" });
+  assert.equal(card._confirm ?? null, null);
+  click(card, { action: "dock", entity: "lawn_mower.tondeuse" });
+  assert.deepEqual(plain(hass.calls), [["lawn_mower", "dock", { entity_id: "lawn_mower.tondeuse" }]]);
+  const fault = newCard(winter("on", { "lawn_mower.tondeuse": { state: "error" } }), config);
+  assert.doesNotMatch(fault.shadowRoot.innerHTML, /Winter storage/, "a fault is still told");
+  for (const state of ["off", "unavailable"]) assert.doesNotMatch(newCard(winter(state), config).shadowRoot.innerHTML, /Winter storage|data-action="start_mowing"[^>]* disabled/, state);
+});
+
 test("an action asks for confirmation in the card, Cancel does nothing, OK presses the button once", () => {
   const hass = makeHass();
   const card = newCard(hass);

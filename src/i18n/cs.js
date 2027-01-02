@@ -11,6 +11,8 @@ export default {
   next_start: "Další start {when}",
   last_completed: "Dokončeno {when}",
   actions: "Akce",
+  winter: "Zazimování",
+  winter_pause: "Entita zazimování (zapnutá: bez startu z karty)",
   run_action: "Spustit {name}?",
   options: "Možnosti",
   on: "Zapnuto",

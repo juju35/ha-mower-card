@@ -11,6 +11,8 @@ export default {
   next_start: "Következő indulás {when}",
   last_completed: "Befejezve {when}",
   actions: "Műveletek",
+  winter: "Téli tárolás",
+  winter_pause: "Téli tárolás entitása (be: nincs indítás a kártyáról)",
   run_action: "{name} futtatása?",
   options: "Beállítások",
   on: "Be",

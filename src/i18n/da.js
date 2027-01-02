@@ -11,6 +11,8 @@ export default {
   next_start: "Næste start {when}",
   last_completed: "Fuldført {when}",
   actions: "Handlinger",
+  winter: "Vinteropbevaring",
+  winter_pause: "Enhed for vinteropbevaring (til: ingen start fra kortet)",
   run_action: "Kør {name}?",
   options: "Indstillinger",
   on: "Til",

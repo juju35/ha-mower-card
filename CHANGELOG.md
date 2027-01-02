@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Features
+- **`winter_pause`**: while this entity (an `input_boolean`, say) is on, the card says *Winter storage* and nothing on it can start the mower. The battery, the faults, the maintenance, Pause, Stop and Dock stay. In YAML and in the visual editor, for both cards.
+
 ## 1.7.0 - 2027-01-01
 
 ### Features

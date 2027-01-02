@@ -11,6 +11,8 @@ export default {
   next_start: "Următoarea pornire {when}",
   last_completed: "Finalizat {when}",
   actions: "Acțiuni",
+  winter: "Iernare",
+  winter_pause: "Entitate de iernare (activă: fără pornire din card)",
   run_action: "Rulezi {name}?",
   options: "Opțiuni",
   on: "Activat",
