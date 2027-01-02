@@ -11,6 +11,8 @@ export default {
   next_start: "Prossimo avvio {when}",
   last_completed: "Completato {when}",
   actions: "Azioni",
+  winter: "Rimessaggio invernale",
+  winter_pause: "Entità del rimessaggio (attiva: nessun avvio dalla scheda)",
   run_action: "Eseguire {name}?",
   options: "Opzioni",
   on: "Attivo",

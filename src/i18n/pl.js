@@ -11,6 +11,8 @@ export default {
   next_start: "Następny start {when}",
   last_completed: "Ukończono {when}",
   actions: "Akcje",
+  winter: "Zimowanie",
+  winter_pause: "Encja zimowania (włączona: bez startu z karty)",
   run_action: "Uruchomić {name}?",
   options: "Opcje",
   on: "Włączone",

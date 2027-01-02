@@ -11,6 +11,8 @@ export default {
   next_start: "Volgende start {when}",
   last_completed: "Voltooid {when}",
   actions: "Acties",
+  winter: "Winterstalling",
+  winter_pause: "Entiteit voor winterstalling (aan: niet starten vanaf de kaart)",
   run_action: "{name} uitvoeren?",
   options: "Opties",
   on: "Aan",

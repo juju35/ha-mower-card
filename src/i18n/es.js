@@ -11,6 +11,8 @@ export default {
   next_start: "Próximo inicio {when}",
   last_completed: "Completado {when}",
   actions: "Acciones",
+  winter: "Hibernación",
+  winter_pause: "Entidad de hibernación (activa: sin arranque desde la tarjeta)",
   run_action: "¿Ejecutar {name}?",
   options: "Opciones",
   on: "Activado",

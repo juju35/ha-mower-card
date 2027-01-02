@@ -11,6 +11,8 @@ export default {
   next_start: "Next start {when}",
   last_completed: "Completed {when}",
   actions: "Actions",
+  winter: "Winter storage",
+  winter_pause: "Winter storage entity (on: no start from the card)",
   run_action: "Run {name}?",
   options: "Options",
   on: "On",

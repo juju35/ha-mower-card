@@ -11,6 +11,8 @@ export default {
   next_start: "Nächster Start {when}",
   last_completed: "Abgeschlossen {when}",
   actions: "Aktionen",
+  winter: "Winterpause",
+  winter_pause: "Entität für die Winterpause (an: kein Start über die Karte)",
   run_action: "{name} ausführen?",
   options: "Optionen",
   on: "Ein",

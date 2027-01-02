@@ -11,6 +11,8 @@ export default {
   next_start: "Наступний запуск {when}",
   last_completed: "Завершено {when}",
   actions: "Дії",
+  winter: "Зимове зберігання",
+  winter_pause: "Сутність зимового зберігання (увімк.: без запуску з картки)",
   run_action: "Виконати {name}?",
   options: "Параметри",
   on: "Увімк.",

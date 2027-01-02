@@ -11,6 +11,8 @@ export default {
   next_start: "Nästa start {when}",
   last_completed: "Slutfört {when}",
   actions: "Åtgärder",
+  winter: "Vinterförvaring",
+  winter_pause: "Entitet för vinterförvaring (på: ingen start från kortet)",
   run_action: "Kör {name}?",
   options: "Alternativ",
   on: "På",

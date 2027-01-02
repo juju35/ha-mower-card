@@ -11,6 +11,8 @@ export default {
   next_start: "Naslednji zagon {when}",
   last_completed: "Dokončano {when}",
   actions: "Dejanja",
+  winter: "Prezimovanje",
+  winter_pause: "Entiteta prezimovanja (vklopljena: brez zagona s kartice)",
   run_action: "Zaženem {name}?",
   options: "Možnosti",
   on: "Vklopljeno",

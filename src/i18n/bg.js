@@ -11,6 +11,8 @@ export default {
   next_start: "Следващ старт {when}",
   last_completed: "Завършено {when}",
   actions: "Действия",
+  winter: "Зимуване",
+  winter_pause: "Обект за зимуване (включен: без старт от картата)",
   run_action: "Изпълни {name}?",
   options: "Опции",
   on: "Включено",

@@ -11,6 +11,8 @@ export default {
   next_start: "Следующий запуск {when}",
   last_completed: "Завершено {when}",
   actions: "Действия",
+  winter: "Зимнее хранение",
+  winter_pause: "Объект зимнего хранения (вкл.: без запуска с карточки)",
   run_action: "Выполнить {name}?",
   options: "Параметры",
   on: "Вкл.",

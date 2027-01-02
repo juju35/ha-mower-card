@@ -372,7 +372,7 @@ export class MowerBase extends HTMLElement {
     if (!h || !this._config) return null;
     const { dev } = findDevice(h, this._config);
     if (!dev) return null;
-    const ids = [dev.mower, ...Object.values(dev.entities), ...Object.values(dev.extra).flat(), this._config.map_entity, this._config.camera_entity];
+    const ids = [dev.mower, ...Object.values(dev.entities), ...Object.values(dev.extra).flat(), this._config.map_entity, this._config.camera_entity, this._config.winter_pause];
     return [h.entities, h.devices, h.language, h.locale, h.localize, h.formatEntityState, h.themes?.darkMode, this._subtitle(dev), ...ids.map((id) => h.states[id])];
   }
 
@@ -687,8 +687,10 @@ export class MowerBase extends HTMLElement {
       ev.stopPropagation();
       const action = el?.dataset.action;
       if (action === "confirm_ok") {
-        const { entity } = this._confirm;
+        const { entity, start } = this._confirm;
         this._closeConfirm();
+        // Put away for the winter while the question was open
+        if (start && this._winter()) return;
         this._call("button", "press", { entity_id: entity });
       } else if (action === "confirm_cancel" || (action === "confirm_backdrop" && path[0] === el)) {
         this._closeConfirm();
@@ -701,6 +703,7 @@ export class MowerBase extends HTMLElement {
     // No command to a mower that cannot take it (its buttons are drawn disabled; this also covers a click that
     // reaches a button before the card re-renders).
     if ((MOWER_ACTIONS.has(action) || action === "button") && this._offline(this._dev)) return;
+    if (this._startsNothing(action)) return;
     if (action === "zoom") return this._toggleZoom(ev);
     if (action === "camera") {
       this._camera = entity;
@@ -723,7 +726,7 @@ export class MowerBase extends HTMLElement {
     if (action === "reset") {
       this._openConfirm({ entity, text: this._t("confirm_reset", { name: label }), ok: this._t("reset") });
     } else if (action === "button") {
-      this._openConfirm({ entity, text: this._t("run_action", { name: label }), ok: this._t("start") });
+      this._openConfirm({ entity, start: true, text: this._t("run_action", { name: label }), ok: this._t("start") });
     } else if (MOWER_ACTIONS.has(action)) {
       this._call("lawn_mower", action, { entity_id: entity });
     } else if (entity) {
@@ -780,7 +783,20 @@ export class MowerBase extends HTMLElement {
   _status(dev) {
     const m = this._s(dev.mower);
     if (!m) return null;
+    // Stored for the winter: said in place of a mower at rest, never of a fault nor of a mower at work.
+    if (this._winter() && !["crit", "active", "warn"].includes(statusClass(m.state))) return { state: "winter", text: this._t("winter"), entity: m.entity_id };
     return { state: m.state, text: this._fmt(m, "s_"), entity: m.entity_id };
+  }
+
+  // `winter_pause` (#58): while this entity is on, nothing on the card can start the mower. Only the card changes: no
+  // order is sent, the mower's own schedule stays as it is.
+  _winter() {
+    const id = this._config.winter_pause;
+    return !!id && this._hass?.states[id]?.state === "on";
+  }
+
+  _startsNothing(action) {
+    return this._winter() && (action === "start_mowing" || action === "button");
   }
 
   // Battery: the battery sensor (translation key, else device class), else the battery_level attribute of the mower.
@@ -976,7 +992,7 @@ export class MowerBase extends HTMLElement {
 
   // Subtitle of the header: the next scheduled start when it is known, else when the last session completed.
   _subtitle(dev) {
-    const next = this._s(dev.entities.next_start);
+    const next = this._winter() ? null : this._s(dev.entities.next_start);
     const when = valid(next) ? ago(this._hass, this._config, next.state) : null;
     if (when) return this._t("next_start", { when });
     const last = this._s(dev.entities.last_completed);
@@ -1008,9 +1024,9 @@ export class MowerBase extends HTMLElement {
     const mowing = statusClass(m.state) === "active" && m.state !== "returning";
     // Home Assistant drops a service call to an unavailable entity without a word: the buttons say it instead.
     const off = this._offline(dev);
-    const btn = (action, icon, label, cls = "") =>
-      `<button class="btn ${round ? "round" : ""} ${cls}${off ? " disabled" : ""}" title="${esc(label)}" data-action="${action}" data-entity="${esc(m.entity_id)}"${
-        off ? " disabled" : ""
+    const btn = (action, icon, label, cls = "", stop = off || this._startsNothing(action)) =>
+      `<button class="btn ${round ? "round" : ""} ${cls}${stop ? " disabled" : ""}" title="${esc(label)}" data-action="${action}" data-entity="${esc(m.entity_id)}"${
+        stop ? " disabled" : ""
       }>${svgIcon(icon)}${round ? "" : `<span>${esc(label)}</span>`}</button>`;
     const list = [
       mowing && f & FEATURE.pause ? btn("pause", ICONS.pause, this._t("pause"), "primary") : f & FEATURE.start ? btn("start_mowing", ICONS.play, this._t("start"), "primary") : "",
@@ -1254,7 +1270,8 @@ export class MowerCard extends MowerBase {
   _actions(dev) {
     const items = this._actionButtons(dev);
     if (!items.length) return "";
-    const off = this._offline(dev);
+    // Any of them may send the mower out (edge cut, last job…): none in winter.
+    const off = this._offline(dev) || this._winter();
     return `<div>
       ${this._sectionTitle("actions", ICONS.action, this._t("actions"))}
       ${

@@ -194,6 +194,7 @@ export class MowerCardEditor extends MowerEditorBase {
       },
       { name: "map_entity", selector: { entity: { domain: ["camera", "image"] } } },
       { name: "camera_entity", selector: { entity: { domain: "camera" } } },
+      { name: "winter_pause", selector: { entity: { domain: ["input_boolean", "switch", "binary_sensor", "schedule"] } } },
     ];
   }
 }

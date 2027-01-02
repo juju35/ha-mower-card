@@ -11,6 +11,8 @@ export default {
   next_start: "Nākamais starts {when}",
   last_completed: "Pabeigts {when}",
   actions: "Darbības",
+  winter: "Ziemas glabāšana",
+  winter_pause: "Ziemas glabāšanas entītija (ieslēgta: bez palaišanas no kartītes)",
   run_action: "Palaist {name}?",
   options: "Opcijas",
   on: "Ieslēgts",

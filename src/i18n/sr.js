@@ -11,6 +11,8 @@ export default {
   next_start: "Следећи почетак {when}",
   last_completed: "Завршено {when}",
   actions: "Радње",
+  winter: "Зимовање",
+  winter_pause: "Ентитет зимовања (укључен: без покретања са картице)",
   run_action: "Покренути {name}?",
   options: "Опције",
   on: "Укључено",
